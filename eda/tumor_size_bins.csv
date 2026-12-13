@@ -1,0 +1,4 @@
+eq_diameter_mm,count
+<10 mm,1778
+10-20 mm,805
+>=20 mm,609
