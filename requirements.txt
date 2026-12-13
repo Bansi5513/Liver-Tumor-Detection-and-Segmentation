@@ -1,0 +1,11 @@
+monai
+nibabel
+huggingface_hub
+scikit-learn
+pyyaml
+tqdm
+torch
+numpy
+pandas
+matplotlib
+jupyter
