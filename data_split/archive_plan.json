@@ -1,1 +1,144 @@
-
+{
+ "image_archives": [
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00000001_BDMAP_00000232.tar.gz",
+   "range": [
+    1,
+    232
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00000465_BDMAP_00000696.tar.gz",
+   "range": [
+    465,
+    696
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00000929_BDMAP_00001160.tar.gz",
+   "range": [
+    929,
+    1160
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00001393_BDMAP_00001624.tar.gz",
+   "range": [
+    1393,
+    1624
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00001857_BDMAP_00002088.tar.gz",
+   "range": [
+    1857,
+    2088
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00002321_BDMAP_00002552.tar.gz",
+   "range": [
+    2321,
+    2552
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00002785_BDMAP_00003016.tar.gz",
+   "range": [
+    2785,
+    3016
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00003249_BDMAP_00003480.tar.gz",
+   "range": [
+    3249,
+    3480
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00003713_BDMAP_00003944.tar.gz",
+   "range": [
+    3713,
+    3944
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00004177_BDMAP_00004408.tar.gz",
+   "range": [
+    4177,
+    4408
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00004873_BDMAP_00005104.tar.gz",
+   "range": [
+    4873,
+    5104
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00005337_BDMAP_00005568.tar.gz",
+   "range": [
+    5337,
+    5568
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00005801_BDMAP_00006032.tar.gz",
+   "range": [
+    5801,
+    6032
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00006265_BDMAP_00006496.tar.gz",
+   "range": [
+    6265,
+    6496
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00006729_BDMAP_00006960.tar.gz",
+   "range": [
+    6729,
+    6960
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00007193_BDMAP_00007424.tar.gz",
+   "range": [
+    7193,
+    7424
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00007657_BDMAP_00007888.tar.gz",
+   "range": [
+    7657,
+    7888
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00008121_BDMAP_00008352.tar.gz",
+   "range": [
+    8121,
+    8352
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00008585_BDMAP_00008816.tar.gz",
+   "range": [
+    8585,
+    8816
+   ]
+  },
+  {
+   "file": "image_only/AbdomenAtlas3_images_BDMAP_BDMAP_00009049_BDMAP_00009262.tar.gz",
+   "range": [
+    9049,
+    9262
+   ]
+  }
+ ]
+}
