@@ -89,6 +89,3 @@ Trained weights (5 files, about 174 MB) are not stored in the repository. See th
 ## Data and license
 - Dataset: [AbdomenAtlas 3.0 Mini](https://huggingface.co/datasets/AbdomenAtlas/AbdomenAtlas3.0Mini) on Hugging Face. Please read its page for the required citation and terms of use. No CT scans are included in this repository.
 - Code: MIT License (see `LICENSE`).
-
-## Citation
-A citation entry will be added after publication.
