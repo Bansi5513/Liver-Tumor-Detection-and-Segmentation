@@ -1,0 +1,4 @@
+roi,comparison,metric,estimate,ci95_low,ci95_high
+pred_liver,m3_s0 minus m0_s0,dice_diff,0.0009,-0.0189,0.0214
+pred_liver,m3_s0 minus m0_s0,small_sens_diff,-0.0129,-0.0651,0.0309
+pred_liver,m3_s0 minus m0_s0,fp_per_scan_diff,-1.9266,-2.3109,-1.5424

@@ -1,0 +1,4 @@
+model,roi,n_scans,n_tumor_scans,dice_mean,dice_std,iou_mean,hd95_mean_mm,lesion_sensitivity,lesion_precision,lesion_f1,small_sensitivity,n_small,large_sensitivity,n_large,sens_lt10mm,n_lt10mm,sens_10_20mm,n_10_20mm,sens_ge20mm,n_ge20mm,fp_per_scan,neg_scan_fp_rate,liver_dice_mean
+ens,pred_liver,177.0,109.0,0.5675,0.2753,0.442,39.2865,0.6389,0.5543,0.5936,0.5928,388.0,0.8625,80.0,0.4449,254.0,0.8731,134.0,0.8625,80.0,1.3446,0.4265,0.9374
+m0_s0,pred_liver,177.0,109.0,0.5487,0.2615,0.4194,54.0042,0.6453,0.339,0.4445,0.6031,388.0,0.85,80.0,0.4685,254.0,0.8582,134.0,0.85,80.0,3.3164,0.9118,0.9374
+m3_s0,pred_liver,177.0,109.0,0.5496,0.2805,0.4252,38.4906,0.6368,0.5453,0.5875,0.5902,388.0,0.8625,80.0,0.4567,254.0,0.8433,134.0,0.8625,80.0,1.3898,0.4118,0.9374
