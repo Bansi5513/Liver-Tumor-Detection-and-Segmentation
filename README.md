@@ -34,10 +34,9 @@ Full tables: `results/summary.csv`, `results/bootstrap.csv`, `results_summary.xl
 | `notebook/liver_tumor_pipeline_final.ipynb` | Clean notebook that writes `src/` files and runs the whole pipeline on Kaggle/Colab |
 | `notebook/run_log_executed_notebook.ipynb` | The same notebook with the printed output of the reported run |
 | `data_split/` | Patient-level split (`splits.csv`), chosen cases, manifest, archive plan |
-| `results/` | Metrics, bootstrap CIs, thresholds, per-case results, overlay figures |
+| `results/` | Metrics, bootstrap CIs, thresholds, per-case results, overlay figures and result charts |
 | `eda/` | Dataset analysis figures and tables |
 | `logs/` | Training logs of M0 and M3 |
-| `charts_for_slides/` | Result charts (Dice, false alarms, sensitivity by size, training curves, scan-level accuracy) |
 | `results_summary.xlsx` | All key numbers in one workbook |
 
 ## Reproducing the results
