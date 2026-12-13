@@ -1,0 +1,21 @@
+# data and large artifacts (never commit CT scans or weights)
+data/
+work/
+scratch/
+*.nii
+*.nii.gz
+*.npy
+*.pt
+*.pth
+*.tar.gz
+# secrets
+.env
+*token*
+# python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+config.yaml
+# OS
+.DS_Store
+Thumbs.db
