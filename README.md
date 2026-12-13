@@ -1,8 +1,5 @@
 # Liver Tumor Detection and Segmentation in 3D CT
 
-CECS 551 research project (Phase 4).
-Authors: Vedant Jain, Nishi Shah, Bansi Patel, Raj Kaneriya.
-
 A two-stage 3D deep-learning pipeline for liver tumor detection and segmentation in abdominal CT (AbdomenAtlas 3.0).
 Stage 1 localizes and crops the liver; Stage 2 (a residual 3D U-Net) segments tumors inside the crop, giving tumor location, count and size, not only a YES/NO decision.
 We compare a baseline (**M0**), a proposed training recipe (**M3**) and the **ensemble** of the two.
