@@ -1,0 +1,38 @@
+# ---------- paths ----------
+raw_root: data/raw              # AbdomenAtlas 3.0 files you downloaded (one folder per case)
+work_dir: work                  # manifest, splits, checkpoints, logs, results (small files)
+# scratch_dir: scratch          # optional: big temporary data (preprocessed arrays, downloads) can live on another disk
+# ---------- file names (run 00_inspect_layout.py to confirm; patterns are globs) ----------
+ct_patterns: ["ct.nii.gz", "image_only/*/ct.nii.gz"]
+liver_patterns: ["segmentations/liver.nii.gz", "liver.nii.gz"]
+tumor_patterns: ["segmentations/liver_lesion.nii.gz", "segmentations/liver_tumor.nii.gz", "liver_lesion.nii.gz", "liver_tumor.nii.gz"]
+# ---------- subset ----------
+n_pos: 1000                     # tumor-present scans: upper limit, in practice ALL that exist in the chosen chunks (about 750 for 20 chunks)
+n_neg: 450                      # tumor-free scans (about 1 negative per 1.7 positives)
+seed: 42
+split: {train: 0.75, val: 0.10, test: 0.15}
+small_tumor_mm: 20              # equivalent diameter below this = "small"
+# ---------- preprocessing ----------
+spacing: [1.0, 1.0, 1.5]        # fine spacing for the tumor model (median CT spacing in the EDA was 0.8 x 0.8 x 2.5 mm; 1.5 mm cubes blurred the small tumors)
+coarse_spacing: [3.0, 3.0, 3.0] # coarse spacing for the liver ROI model (was 4 mm)
+hu_clip: [-100, 250]
+roi_margin_mm: 20
+# ---------- training ----------
+patch_size: [96, 96, 64]      # use [128, 128, 64] if your GPU has plenty of memory
+batch_size: 2
+lr: 3.0e-4
+max_epochs: 100
+iters_per_epoch: 250            # batches per epoch
+liver_patch: [96, 96, 96]
+channels: [24, 48, 96, 192, 320]       # tumor model width (was 16..256; [32, 64, 128, 256, 320] is the nnU-Net default but needs more time per epoch)
+liver_channels: [24, 48, 96, 192, 320]
+val_every: 2
+patience: 1000000              # early stopping is OFF (it stopped runs too early on noisy validation scores)
+select: final                   # evaluate the final weights (like nnU-Net); use "best" to evaluate the best validation checkpoint
+warmup_iters: 300
+focal_tversky: {alpha: 0.6, beta: 0.4, gamma: 0.75}
+bce_weight: 1.0
+num_workers: 2
+# ---------- evaluation ----------
+detect_iou: 0.1
+min_component_voxels: 20       # voxels are 1.0 x 1.0 x 1.5 mm now (1.5 mm cubes before), so 20 voxels is about the same size as 10 voxels was
