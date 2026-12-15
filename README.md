@@ -28,26 +28,45 @@ Full tables: `results/summary.csv`, `results/bootstrap.csv`, `results_summary.xl
 | Path | Contents |
 |---|---|
 | `src/` | All pipeline code (data download, splits, preprocessing, training, evaluation) and `config_base.yaml` |
-| `notebook/liver_tumor_pipeline_final.ipynb` | Clean notebook that writes `src/` files and runs the whole pipeline on Kaggle/Colab |
+| `notebook/liver_tumor_pipeline_final.ipynb` | Clean notebook that writes the `src/` files and runs the whole pipeline on Kaggle/Colab |
 | `notebook/run_log_executed_notebook.ipynb` | The same notebook with the printed output of the reported run |
-| `data_split/` | Patient-level split (`splits.csv`), chosen cases, manifest, archive plan |
+| `data_split/` | Train/validation/test split (`splits.csv`), chosen cases, manifest, archive plan |
 | `results/` | Metrics, bootstrap CIs, thresholds, per-case results, overlay figures and result charts |
 | `eda/` | Dataset analysis figures and tables |
 | `logs/` | Training logs of M0 and M3 |
 | `results_summary.xlsx` | All key numbers in one workbook |
 
+## Pipeline steps and scripts
+
+| Step | Script | Purpose |
+|---|---|---|
+| 0 | `src/00_inspect_layout.py` | Check the file layout of the downloaded data |
+| 1 | `src/01_download_subset.py` | Download masks and selected CT archives from Hugging Face |
+| 2 | `src/02_build_manifest.py` | Build the case manifest and choose cases |
+| 3 | `src/03_make_splits.py` | Stratified train/validation/test split (seed 42) |
+| 4 | `src/04_preprocess.py` | Resample, clip HU, crop the liver |
+| 5 | `src/05_train_tumor.py` | Train tumor models M0 and M3 |
+| 6 | `src/06_train_liver.py` | Train the liver localization model |
+| 7 | `src/07_evaluate.py` | Test evaluation, threshold selection, paired bootstrap |
+| all | `src/run_all.py` | Runs every step in order (restartable) |
+
+`common.py` and `lib_*.py` hold shared helpers; `eda_liver.py` produces the EDA outputs.
+
 ## Reproducing the results
 
-**Requirements:** an NVIDIA GPU (reported run: Kaggle T4), roughly 35 GB free temporary disk, internet access, and a free [Hugging Face](https://huggingface.co) read token.
+**Prerequisites:** an NVIDIA GPU (reported run: Kaggle T4), about 35 GB of free temporary disk, internet access, Python 3.10+ and the packages in `requirements.txt`.
+
+### Dataset access
+1. Create a free [Hugging Face](https://huggingface.co/) account and a read token (Settings, Access Tokens).
+2. Open the [AbdomenAtlas 3.0 Mini](https://huggingface.co/datasets/AbdomenAtlas/AbdomenAtlas3.0Mini) page and accept any terms shown.
+3. Provide the token as `HF_TOKEN` (Kaggle secret or environment variable). The pipeline downloads the data itself; no manual download is needed.
 
 ### Option A: Kaggle notebook (what we used)
 1. Upload `notebook/liver_tumor_pipeline_final.ipynb` to Kaggle.
 2. Session options: GPU T4, Internet on.
 3. Add your Hugging Face read token as a Kaggle secret named `HF_TOKEN`. Never put the token in the notebook or in this repository.
-4. Keep the settings in the first code cell as provided (`CHUNKS = 20`, `SEEDS = 1`, `MODELS = "m0 m3"`).
-   `RESUME` and `REDO` only apply if outputs of an earlier run are attached; with nothing attached a fresh run starts automatically.
+4. Keep the settings in the first code cell as provided (`CHUNKS = 20`, `SEEDS = 1`, `MODELS = "m0 m3"`). `RESUME` and `REDO` only apply if outputs of an earlier run are attached; with nothing attached a fresh run starts automatically.
 5. Choose **Save Version, Save & Run All**. A fresh run takes about 8 to 9 hours.
-6. Results appear in `work/results/` (the same files as in `results/` here).
 
 ### Option B: command line
 ```bash
@@ -59,11 +78,15 @@ cd src
 cp config_base.yaml config.yaml        # then edit raw_root / work_dir paths if needed
 python run_all.py --repo AbdomenAtlas/AbdomenAtlas3.0Mini --chunks 20 --hours 9 --models m0 m3 --seeds 1
 ```
-`run_all.py` is safe to stop and restart: finished steps are skipped and training resumes.
-The individual steps can also be run on their own (`00_inspect_layout.py` ... `07_evaluate.py`; see each file's docstring).
+`run_all.py` is safe to stop and restart: finished steps are skipped and training resumes. The individual steps can also be run on their own (see each script's docstring).
+
+### Expected outputs
+A completed run writes to `work/results/`: `summary.csv` (main metrics), `bootstrap.csv` (paired M3 vs M0 differences), `per_case.csv`, `thresholds.json` and overlay figures in `work/results/figures/`. Training logs are in `work/logs/` and the checkpoints in `work/ckpt/`; `run_all.py` also bundles the small result files into `results_bundle.zip`.
+Reference copies of these outputs from our run are in `results/` and `logs/` in this repository.
+Key numbers to expect: liver Dice 0.937; tumor Dice 0.549 / 0.550 / 0.568 (M0 / M3 / ensemble); false positives per scan 3.32 / 1.39 / 1.34.
 
 ### Notes on reproducibility
-- The train/validation/test split is fixed in `data_split/splits.csv` (seed 42, patient-level, stratified).
+- The train/validation/test split is fixed in `data_split/splits.csv` (seed 42, stratified by tumor group). The split is at case level: one case is treated as one patient because patient identifiers are unavailable, so patient-level independence cannot be established.
 - The number of training epochs is set by the time budget (`--hours`). Our run reached 431 epochs per tumor model in about 7.9 hours on a Kaggle T4, so different hardware will give a different epoch count and slightly different numbers.
 - One training seed was used, so no run-to-run variance is reported.
 
@@ -84,7 +107,7 @@ The individual steps can also be run on their own (`00_inspect_layout.py` ... `0
 - A safeguard skipped 917 of 215,500 training batches (0.4%) because of unstable half-precision training; no model weights were corrupted.
 
 ## Model weights
-Trained weights (5 files, about 174 MB) are not stored in the repository. See the **Releases** page of this repository (link to be added).
+Trained weights are not distributed. Running the pipeline regenerates them (about 7.9 hours on a Kaggle T4 GPU; see "Reproducing the results").
 
 ## Data and license
 - Dataset: [AbdomenAtlas 3.0 Mini](https://huggingface.co/datasets/AbdomenAtlas/AbdomenAtlas3.0Mini) on Hugging Face. Please read its page for the required citation and terms of use. No CT scans are included in this repository.
