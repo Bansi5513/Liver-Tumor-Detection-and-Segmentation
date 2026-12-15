@@ -105,6 +105,7 @@ Key numbers to expect: liver Dice 0.937; tumor Dice 0.549 / 0.550 / 0.568 (M0 / 
 - The train/validation/test split is fixed in `data_split/splits.csv` (seed 42, stratified by tumor group). The split is at case level: one case is treated as one patient because patient identifiers are unavailable, so patient-level independence cannot be established.
 - The number of training epochs is set by the time budget (`--hours`). Our run reached 431 epochs per tumor model in about 7.9 hours on a Kaggle T4, so different hardware will give a different epoch count and slightly different numbers.
 - One training seed was used, so no run-to-run variance is reported.
+- Python packages are installed unpinned (latest versions at run time) and the exact versions of our run were not recorded, so small numerical differences are possible.
 
 ## Method summary
 - **Data:** AbdomenAtlas 3.0 Mini. 1,177 scans used (727 with liver tumors, 450 without): 882 train, 118 validation, 177 test.
@@ -123,7 +124,21 @@ Key numbers to expect: liver Dice 0.937; tumor Dice 0.549 / 0.550 / 0.568 (M0 / 
 - A safeguard skipped 917 of 215,500 training batches (0.4%) because of unstable half-precision training; no model weights were corrupted.
 
 ## Model weights
-Trained weights are not distributed. Running the pipeline regenerates them (about 7.9 hours on a Kaggle T4 GPU; see "Reproducing the results").
+The trained weights used for the reported results are attached to the [v1.0 release](https://github.com/Bansi5513/Liver-Tumor-Detection-and-Segmentation/releases) of this repository:
+
+| File | Model |
+|---|---|
+| `liver.pt` | Stage 1 liver localization |
+| `m0_s0.pt` | M0 baseline tumor model |
+| `m3_s0.pt` | M3 proposed tumor model |
+
+If a file was exported with a `.zip` extension, rename it to `.pt` (do not extract it). Only load checkpoints from sources you trust.
+
+To repeat the test evaluation without retraining, prepare the data with steps 1 to 4 (see `src/run_all.py` for the exact commands), place the three files in `work/ckpt/`, and run from `src/`:
+```bash
+python 07_evaluate.py --models m0_s0 m3_s0 --liver-ckpt work/ckpt/liver.pt --compare m0_s0 m3_s0 --ensemble
+```
+Alternatively, retrain everything with `run_all.py` or the notebook (about 8 to 9 hours on a Kaggle T4).
 
 ## Data and license
 - Dataset: [AbdomenAtlas 3.0 Mini](https://huggingface.co/datasets/AbdomenAtlas/AbdomenAtlas3.0Mini) on Hugging Face. Please read its page for the required citation and terms of use. No CT scans are included in this repository.
